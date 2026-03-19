@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CASABLANCA — Proyectos y Estabilización Química de Suelos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red: #C8302A; --red-dark: #A02220;
+    --dark: #111; --mid: #1E1E1E; --char: #2A2A2A;
+    --white: #FFF; --gray: #888; --border: rgba(255,255,255,.08);
+    --ff-h: 'Barlow Condensed', sans-serif; --ff-b: 'Barlow', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--ff-b); background: var(--dark); color: var(--white); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 66px;
+    background: rgba(17,17,17,.96); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    animation: sD .5s ease both;
+  }
+  @keyframes sD { from { transform: translateY(-100%); } to { transform: none; } }
+  .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo { width: 36px; height: 36px; }
+  .nav-name { font-family: var(--ff-h); font-size: 1.3rem; font-weight: 800; letter-spacing: .08em; color: var(--white); }
+  .nav-sub { font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); display: block; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: .8rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); transition: color .2s; }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta { background: var(--red); color: var(--white) !important; padding: .45rem 1.2rem; }
+  .nav-cta:hover { background: var(--red-dark) !important; }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 66px; }
+  .hero-l { display: flex; flex-direction: column; justify-content: center; padding: 5rem 5% 5rem 8%; animation: fU .8s .2s ease both; }
+  @keyframes fU { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .eyebrow { font-family: var(--ff-h); font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; gap: 10px; margin-bottom: 1.3rem; }
+  .eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--red); flex-shrink: 0; }
+  .hero-h1 { font-family: var(--ff-h); font-size: clamp(3rem, 5.5vw, 5.5rem); font-weight: 900; line-height: .92; text-transform: uppercase; margin-bottom: 1.6rem; }
+  .hero-h1 em { font-style: normal; color: var(--red); display: block; }
+  .hero-p { font-size: .95rem; line-height: 1.72; color: rgba(255,255,255,.58); max-width: 450px; margin-bottom: 2.3rem; }
+  .btns { display: flex; gap: .9rem; flex-wrap: wrap; }
+  .btn-r { background: var(--red); color: var(--white); padding: .85rem 1.9rem; font-family: var(--ff-h); font-size: .88rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: background .2s, transform .15s; }
+  .btn-r:hover { background: var(--red-dark); transform: translateY(-2px); }
+  .btn-o { border: 1px solid rgba(255,255,255,.28); color: var(--white); padding: .85rem 1.9rem; font-family: var(--ff-h); font-size: .88rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: border-color .2s, background .2s; }
+  .btn-o:hover { border-color: var(--red); background: rgba(200,48,42,.1); }
+  .hero-stats { display: flex; gap: 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .sn { font-family: var(--ff-h); font-size: 2.6rem; font-weight: 900; line-height: 1; }
+  .sn sup { font-size: .9rem; color: var(--red); }
+  .sl { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-top: 4px; }
+  .hero-r { position: relative; overflow: hidden; background: var(--mid); animation: fI 1s .4s ease both; }
+  @keyframes fI { from { opacity: 0; } to { opacity: 1; } }
+  .hero-r-bg { position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(200,48,42,.04) 0, rgba(200,48,42,.04) 1px, transparent 1px, transparent 38px), linear-gradient(180deg,#1a1a1a 0%,#280e0d 100%); }
+  .hero-r-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.8rem; padding: 4rem 3rem; }
+  .hero-pill { background: rgba(200,48,42,.15); border: 1px solid rgba(200,48,42,.3); padding: .55rem 1.3rem; font-family: var(--ff-h); font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; gap: 8px; }
+  .hero-pill .dot { width: 5px; height: 5px; background: var(--red); border-radius: 50%; }
+  .sectors-g { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; width: 100%; max-width: 400px; }
+  .sec-b { background: rgba(255,255,255,.04); border: 1px solid var(--border); padding: 1.4rem; text-align: center; transition: background .2s; }
+  .sec-b:hover { background: rgba(200,48,42,.1); border-color: rgba(200,48,42,.3); }
+  .sec-ic { font-size: 1.9rem; margin-bottom: .5rem; display: block; }
+  .sec-t { font-family: var(--ff-h); font-size: .9rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3rem; }
+  .sec-d { font-size: .68rem; color: var(--gray); line-height: 1.35; }
+  .hero-cbar { display: flex; gap: 1.8rem; flex-wrap: wrap; justify-content: center; }
+  .hero-ci { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: rgba(255,255,255,.55); }
+  .hero-ci b { color: var(--red); }
+
+  /* TICKER */
+  .ticker { background: var(--red); padding: .65rem 0; overflow: hidden; white-space: nowrap; }
+  .ticker-in { display: inline-flex; gap: 3.5rem; animation: tick 28s linear infinite; font-family: var(--ff-h); font-size: .78rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ts { color: rgba(255,255,255,.35); }
+
+  /* SEC */
+  section { padding: 6rem 8%; }
+  .sec-ey { font-family: var(--ff-h); font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .sec-ey::before { content: ''; width: 22px; height: 2px; background: var(--red); }
+  .sec-h2 { font-family: var(--ff-h); font-size: clamp(2.2rem, 3.8vw, 3.4rem); font-weight: 900; line-height: 1; text-transform: uppercase; }
+  .sec-h2 em { font-style: normal; color: var(--red); }
+
+  /* ABOUT */
+  #nosotros { background: var(--mid); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-p { font-size: .92rem; line-height: 1.75; color: rgba(255,255,255,.6); margin-top: 1.4rem; }
+  .about-p strong { color: var(--white); }
+  .about-hl { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 2.2rem; }
+  .ahl { background: rgba(255,255,255,.04); border: 1px solid var(--border); padding: 1.4rem; }
+  .ahl-n { font-family: var(--ff-h); font-size: 2.3rem; font-weight: 900; color: var(--red); line-height: 1; }
+  .ahl-l { font-size: .72rem; color: var(--gray); margin-top: .3rem; line-height: 1.3; }
+  .about-cards { display: flex; flex-direction: column; gap: 1px; }
+  .ac { background: var(--char); border: 1px solid var(--border); padding: 1.5rem 1.8rem; }
+  .ac-t { font-family: var(--ff-h); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); margin-bottom: .6rem; }
+  .ac-d { font-size: .87rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+
+  /* PRODUCTS */
+  #productos { background: var(--dark); }
+  .prod-hdr { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+  .prod-sub { font-size: .9rem; color: rgba(255,255,255,.45); max-width: 360px; line-height: 1.6; }
+  .prods-g { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; }
+  .pc { background: var(--mid); border: 1px solid var(--border); padding: 2rem 1.8rem; position: relative; overflow: hidden; transition: background .25s; cursor: default; }
+  .pc::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+  .pc:hover { background: #260c0b; }
+  .pc:hover::before { transform: scaleX(1); }
+  .pc-cat { font-family: var(--ff-h); font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); margin-bottom: .5rem; }
+  .pc-name { font-family: var(--ff-h); font-size: 1.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: .02em; margin-bottom: .7rem; line-height: 1.1; }
+  .pc-desc { font-size: .83rem; color: rgba(255,255,255,.52); line-height: 1.62; }
+  .pc-feats { margin-top: 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+  .pc-f { font-size: .76rem; color: rgba(255,255,255,.38); display: flex; align-items: flex-start; gap: .45rem; }
+  .pc-f::before { content: '—'; color: var(--red); flex-shrink: 0; }
+
+  /* SOLUTIONS */
+  #soluciones { background: var(--mid); }
+  .sol-g { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 3rem; }
+  .sol { background: var(--char); border: 1px solid var(--border); padding: 2.2rem; display: flex; gap: 1.4rem; transition: background .2s; }
+  .sol:hover { background: rgba(200,48,42,.07); border-color: rgba(200,48,42,.22); }
+  .sol-n { font-family: var(--ff-h); font-size: 2.8rem; font-weight: 900; color: rgba(200,48,42,.2); line-height: 1; flex-shrink: 0; transition: color .25s; }
+  .sol:hover .sol-n { color: rgba(200,48,42,.45); }
+  .sol-t { font-family: var(--ff-h); font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .55rem; }
+  .sol-d { font-size: .86rem; color: rgba(255,255,255,.52); line-height: 1.62; }
+
+  /* PROCESS */
+  #proceso { background: var(--dark); }
+  .ptabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-top: 2.5rem; }
+  .ptab { padding: .8rem 1.5rem; font-family: var(--ff-h); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); border-bottom: 2px solid transparent; cursor: pointer; background: transparent; border-top: none; border-left: none; border-right: none; transition: color .2s, border-color .2s; margin-bottom: -1px; user-select: none; }
+  .ptab.active { color: var(--red); border-bottom-color: var(--red); }
+  .ptab:hover:not(.active) { color: rgba(255,255,255,.65); }
+  .ppanels { margin-top: 3rem; }
+  .pp { display: none; }
+  .pp.active { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .pp-steps { display: flex; flex-direction: column; }
+  .pst { display: flex; gap: 1.4rem; padding: 1.3rem 0; border-bottom: 1px solid var(--border); }
+  .pst:last-child { border-bottom: none; }
+  .pst-n { font-family: var(--ff-h); font-size: 1.9rem; font-weight: 900; color: var(--red); line-height: 1; flex-shrink: 0; width: 38px; }
+  .pst-t { font-family: var(--ff-h); font-size: .95rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .25rem; }
+  .pst-d { font-size: .83rem; color: rgba(255,255,255,.48); line-height: 1.52; }
+  .pp-info {}
+  .pp-pname { font-family: var(--ff-h); font-size: 3.8rem; font-weight: 900; text-transform: uppercase; color: var(--red); line-height: .95; }
+  .pp-ptype { font-family: var(--ff-h); font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gray); margin-top: .5rem; }
+  .pp-pdesc { font-size: .88rem; color: rgba(255,255,255,.52); line-height: 1.7; margin-top: 1.4rem; }
+  .pp-specs { margin-top: 1.8rem; border: 1px solid var(--border); }
+  .spec-r { display: flex; justify-content: space-between; padding: .65rem 1rem; border-bottom: 1px solid var(--border); font-size: .78rem; }
+  .spec-r:last-child { border-bottom: none; }
+  .sk { color: var(--gray); }
+  .sv { color: var(--white); font-weight: 500; }
+
+  /* WHY */
+  #ventajas { background: var(--mid); }
+  .why-g { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; margin-top: 3rem; }
+  .wc { background: var(--char); border: 1px solid var(--border); padding: 1.8rem; transition: background .2s; }
+  .wc:hover { background: rgba(200,48,42,.07); }
+  .wc-ic { font-size: 1.7rem; margin-bottom: .9rem; }
+  .wc-t { font-family: var(--ff-h); font-size: .95rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
+  .wc-d { font-size: .83rem; color: rgba(255,255,255,.52); line-height: 1.58; }
+
+  /* COVERAGE */
+  #cobertura { background: var(--red); text-align: center; }
+  #cobertura .sec-ey { justify-content: center; color: rgba(255,255,255,.65); }
+  #cobertura .sec-ey::before { background: rgba(255,255,255,.45); }
+  #cobertura .sec-h2 { color: var(--white); margin-bottom: 1rem; }
+  .cov-s { font-size: .95rem; color: rgba(255,255,255,.72); max-width: 560px; margin: 0 auto 3rem; line-height: 1.65; }
+  .cov-cs { display: flex; justify-content: center; gap: 1px; flex-wrap: wrap; }
+  .cov-c { background: rgba(0,0,0,.2); padding: 1.8rem 2.2rem; flex: 1; min-width: 180px; }
+  .cov-n { font-family: var(--ff-h); font-size: 2.8rem; font-weight: 900; line-height: 1; }
+  .cov-l { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; opacity: .68; margin-top: .35rem; }
+
+  /* CONTACT */
+  #contacto { background: var(--dark); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .cd { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: 1.4rem; }
+  .cd-ic { width: 38px; height: 38px; flex-shrink: 0; background: rgba(200,48,42,.14); border: 1px solid rgba(200,48,42,.28); display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+  .cd-l { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: .2rem; }
+  .cd-v { font-size: .92rem; color: var(--white); }
+  .cf { display: flex; flex-direction: column; gap: .75rem; }
+  .cf-r { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .cf-f { display: flex; flex-direction: column; gap: .35rem; }
+  .cf-f label { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); }
+  .cf-f input, .cf-f select, .cf-f textarea { background: var(--mid); border: 1px solid var(--border); padding: .75rem .9rem; font-family: var(--ff-b); font-size: .88rem; color: var(--white); outline: none; transition: border-color .2s; }
+  .cf-f input:focus, .cf-f select:focus, .cf-f textarea:focus { border-color: var(--red); }
+  .cf-f select option { background: var(--mid); }
+  .cf-f textarea { resize: vertical; min-height: 105px; }
+  .cf-s { background: var(--red); color: var(--white); border: none; cursor: pointer; padding: .9rem 2.3rem; font-family: var(--ff-h); font-size: .88rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; align-self: flex-start; transition: background .2s, transform .15s; }
+  .cf-s:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer { background: #090909; border-top: 1px solid var(--border); padding: 1.8rem 8%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .f-brand { font-family: var(--ff-h); font-size: 1.05rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .f-brand span { color: var(--red); }
+  .f-links { display: flex; gap: 1.5rem; list-style: none; }
+  .f-links a { text-decoration: none; font-size: .76rem; color: var(--gray); transition: color .2s; }
+  .f-links a:hover { color: var(--red); }
+  .f-copy { font-size: .72rem; color: #444; }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    #hero, #nosotros, #contacto { grid-template-columns: 1fr; }
+    .hero-r { min-height: 360px; }
+    .prods-g { grid-template-columns: 1fr 1fr; }
+    .sol-g, .why-g { grid-template-columns: 1fr; }
+    .pp.active { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .cf-r { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 580px) {
+    section { padding: 4rem 5%; }
+    .prods-g { grid-template-columns: 1fr; }
+    .hero-l { padding: 4rem 5% 3rem; }
+  }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#hero">
+    <svg class="nav-logo" viewBox="0 0 58 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="28" width="56" height="3.5" fill="#C8302A" rx="1"/>
+      <path d="M6 28 L6 17 L18 9 L30 17 L30 28" stroke="white" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+      <path d="M32 28 L32 19 L42 13 L52 19 L52 28" stroke="white" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+      <rect x="12" y="20" width="6" height="8" stroke="white" stroke-width="1.8" fill="none"/>
+    </svg>
+    <div>
+      <div class="nav-name">CASABLANCA</div>
+      <span class="nav-sub">Proyectos y Estabilización Química de Suelos</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#soluciones">Soluciones</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-l">
+    <div class="eyebrow">Constructora Casablanca Ltda.</div>
+    <h1 class="hero-h1">
+      Proyectos
+      <em>y Estabilización</em>
+      Química de Suelos
+    </h1>
+    <p class="hero-p">
+      Especialistas en pavimentación química ecológica, mitigación de polvo en suspensión, contención de taludes, señalética vial y soluciones para la minería. 30 años de experiencia en construcción y conservación vial en Chile.
+    </p>
+    <div class="btns">
+      <a href="#productos" class="btn-r">Ver Productos</a>
+      <a href="#contacto" class="btn-o">Solicitar Cotización</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="sn">30<sup>+</sup></div><div class="sl">Años en construcción y vialidad</div></div>
+      <div><div class="sn">15<sup>+</sup></div><div class="sl">Años en química de suelos</div></div>
+      <div><div class="sn">5</div><div class="sl">Productos especializados</div></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-r-bg"></div>
+    <div class="hero-r-inner">
+      <div class="hero-pill"><span class="dot"></span>Soluciones para Caminos y Construcción</div>
+      <div class="sectors-g">
+        <div class="sec-b"><span class="sec-ic">🛣️</span><div class="sec-t">Caminos</div><div class="sec-d">Pavimentación química y control de polvo</div></div>
+        <div class="sec-b"><span class="sec-ic">🏗️</span><div class="sec-t">Construcción</div><div class="sec-d">Edificaciones, vías y loteos</div></div>
+        <div class="sec-b"><span class="sec-ic">🚧</span><div class="sec-t">Señalética</div><div class="sec-d">Vial corporativa e industrial</div></div>
+        <div class="sec-b"><span class="sec-ic">⛏️</span><div class="sec-t">Industrial</div><div class="sec-d">Soluciones para minería</div></div>
+      </div>
+      <div class="hero-cbar">
+        <div class="hero-ci"><b>✉</b> casablanca20006@gmail.com</div>
+        <div class="hero-ci"><b>📞</b> +56 9 8922 6315</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-in">
+  <span>DirtFix 100</span><span class="ts">·</span><span>DirtFix 5000</span><span class="ts">·</span><span>DustFix 300</span><span class="ts">·</span><span>Conveyor G500</span><span class="ts">·</span><span>PolyRoad</span><span class="ts">·</span><span>CFX-8500</span><span class="ts">·</span><span>RA-500</span><span class="ts">·</span><span>BoreFix500</span><span class="ts">·</span><span>Libre de VOC y APEOs</span><span class="ts">·</span><span>Certificado CESMEC y SISA</span><span class="ts">·</span><span>Comprometidos con el Medioambiente</span><span class="ts">·</span>
+  <span>DirtFix 100</span><span class="ts">·</span><span>DirtFix 5000</span><span class="ts">·</span><span>DustFix 300</span><span class="ts">·</span><span>Conveyor G500</span><span class="ts">·</span><span>PolyRoad</span><span class="ts">·</span><span>CFX-8500</span><span class="ts">·</span><span>RA-500</span><span class="ts">·</span><span>BoreFix500</span><span class="ts">·</span><span>Libre de VOC y APEOs</span><span class="ts">·</span><span>Certificado CESMEC y SISA</span><span class="ts">·</span><span>Comprometidos con el Medioambiente</span><span class="ts">·</span>
+</div></div>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="reveal">
+  <div>
+    <div class="sec-ey">Quiénes somos</div>
+    <h2 class="sec-h2">Comprometidos con<br>el <em>Medioambiente</em></h2>
+    <p class="about-p">En <strong>Constructora Casablanca Ltda.</strong> estamos comprometidos con el medioambiente y dedicados a la aplicación y desarrollo de <strong>productos químicos sustentables</strong>, producidos nacionalmente y desarrollados de acuerdo a las necesidades de cada cliente.</p>
+    <p class="about-p">Nuestros estabilizadores están <strong>exentos de solventes peligrosos o tóxicos (VOC) y radicales fenólicos (APEOs)</strong>, por lo que no contaminan vías fluviales, napas subterráneas ni lagos, y no alteran la flora ni fauna circundante.</p>
+    <p class="about-p">Al fabricar y distribuir dentro del territorio nacional, ofrecemos atención personalizada, asistencia técnica en terreno y laboratorio analítico, con versatilidad y rapidez para los volúmenes requeridos.</p>
+    <div class="about-hl">
+      <div class="ahl"><div class="ahl-n">30</div><div class="ahl-l">Años en construcción y movimiento de tierra</div></div>
+      <div class="ahl"><div class="ahl-n">15</div><div class="ahl-l">Años en estabilización química de suelos</div></div>
+      <div class="ahl"><div class="ahl-n">0</div><div class="ahl-l">VOC y APEOs en nuestros productos</div></div>
+      <div class="ahl"><div class="ahl-n">10K</div><div class="ahl-l">Litros → supervisión técnica gratuita incluida</div></div>
+    </div>
+  </div>
+  <div class="about-cards">
+    <div class="ac"><div class="ac-t">Gerente Técnico</div><div class="ac-d"><strong style="color:white">José Alfredo Madariaga Beroíza</strong> — Proyectos ejecutados en condiciones climáticas extremas, incluyendo Isla Riesco – Mina Invierno.</div></div>
+    <div class="ac"><div class="ac-t">Producción Nacional</div><div class="ac-d">Fabricamos en Chile con socios estratégicos. Disponibilidad garantizada en los volúmenes y especificaciones requeridas por proyecto.</div></div>
+    <div class="ac"><div class="ac-t">Asistencia Técnica</div><div class="ac-d">Supervisión en terreno y laboratorio analítico. Por compras sobre 10.000 litros la supervisión técnica de la aplicación es gratuita.</div></div>
+    <div class="ac"><div class="ac-t">Cobertura y Respuesta</div><div class="ac-d">Respuesta en <strong style="color:white">4 horas</strong> ante emergencias (IV–VII región). Cobertura nacional previa planificación. Personal capacitado en normativa vigente.</div></div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="reveal">
+  <div class="prod-hdr">
+    <div><div class="sec-ey">Línea de Polímeros</div><h2 class="sec-h2">Nuestros<br><em>Productos</em></h2></div>
+    <p class="prod-sub">Formulaciones poliméricas acuosas de alto desempeño, certificadas por CESMEC y SISA. Libres de solventes tóxicos.</p>
+  </div>
+  <div class="prods-g">
+    <div class="pc">
+      <div class="pc-cat">Estabilizador Vial</div>
+      <div class="pc-name">DirtFix 5000</div>
+      <div class="pc-desc">Estabilizador para pavimentación química de vías y estacionamientos. Dispersión acuosa copolímera de estireno y acrilato. Alternativa a asfalto y hormigón a menor costo.</div>
+      <div class="pc-feats">
+        <div class="pc-f">Levanta el CBR hasta un 60%</div>
+        <div class="pc-f">IP óptimo hasta 8% — bases granulares, limos, maicillos</div>
+        <div class="pc-f">50% sólidos — viscosidad 4.000–6.000 cps</div>
+        <div class="pc-f">Impermeable — previene erosión eólica y pluvial</div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-cat">Estabilizador Taludes</div>
+      <div class="pc-name">DirtFix 100</div>
+      <div class="pc-desc">Estabilizador especializado para contención de taludes y relaves mineros. Misma base copolímera de estireno y acrilato, optimizado para superficies en pendiente.</div>
+      <div class="pc-feats">
+        <div class="pc-f">Contención de taludes y relaves mineros</div>
+        <div class="pc-f">Supresor de polvo por riego tópico</div>
+        <div class="pc-f">No tóxico — no percola a napas subterráneas</div>
+        <div class="pc-f">Certificado por CESMEC y SISA</div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-cat">Supresor de Polvo</div>
+      <div class="pc-name">DustFix 300</div>
+      <div class="pc-desc">Mezcla polimérica para control de polución en caminos, senderos, patios, canchas y correas transportadoras. Diluible hasta 5 veces.</div>
+      <div class="pc-feats">
+        <div class="pc-f">13–15% en sólidos — mantenciones de bajo costo</div>
+        <div class="pc-f">Resistencia a temperaturas extremas</div>
+        <div class="pc-f">1 kg diluido en 5 L agua — 1 a 1,5 kg/m²</div>
+        <div class="pc-f">Envases de 5 kg y 20 kg</div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-cat">Control Polvo Minero</div>
+      <div class="pc-name">Conveyor G500</div>
+      <div class="pc-desc">Supresor de polvo en suspensión para correas de distribución mineras. No interfiere en procesos posteriores como la lixiviación. Aplicación por boquillas a alta presión.</div>
+      <div class="pc-feats">
+        <div class="pc-f">Dilución 1:100 a 1:600 con agua</div>
+        <div class="pc-f">pH 6,40–7,50 — densidad 0,96–1,12 g/ml</div>
+        <div class="pc-f">Inodoro — no corrosivo, no oxidante</div>
+        <div class="pc-f">Suministrado en IBC de 1.000 kg</div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-cat">Caucho Reciclado</div>
+      <div class="pc-name">PolyRoad</div>
+      <div class="pc-desc">Polímero que aglomera pellet de caucho de neumáticos en desuso con el terreno. Produce pavimento impermeable, flexible y duradero. Solución sustentable ante la normativa minera 2026.</div>
+      <div class="pc-feats">
+        <div class="pc-f">30% caucho (1–4 mm) + 70% terreno + PolyRoad</div>
+        <div class="pc-f">Proceso en frío — cero emisiones VOC</div>
+        <div class="pc-f">Recicla neumáticos en desuso</div>
+        <div class="pc-f">Mayor tracción y absorción de impacto</div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-cat">Consolidador / Asfalto</div>
+      <div class="pc-name">CFX-8500 / RA-500</div>
+      <div class="pc-desc">CFX-8500: consolidador elastomérico para suelos con alto índice de plasticidad. RA-500: rejuvenecedor de asfalto. Ambos con resistencia hasta -17°C.</div>
+      <div class="pc-feats">
+        <div class="pc-f">Resistencia hasta -17°C — condiciones extremas</div>
+        <div class="pc-f">Efecto acumulativo en mantenciones</div>
+        <div class="pc-f">Dilución 1:5 (CFX) / 1:1 a 1:4 (RA-500)</div>
+        <div class="pc-f">Estabilidad 9 meses en envase original</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIONES -->
+<section id="soluciones" class="reveal">
+  <div class="sec-ey">Qué hacemos</div>
+  <h2 class="sec-h2">Áreas de<br><em>Solución</em></h2>
+  <div class="sol-g">
+    <div class="sol"><div class="sol-n">01</div><div><div class="sol-t">Pavimentación Química</div><div class="sol-d">Formulaciones poliméricas que aglutina el material particulado generando una folia compacta, flexible y resiliente. Alternativa a menor costo y en menos tiempo que asfaltos u hormigón, sin alterar la fisonomía del entorno tratado.</div></div></div>
+    <div class="sol"><div class="sol-n">02</div><div><div class="sol-t">Control de Polvo en Suspensión</div><div class="sol-d">Supresores de polvo a base de polímeros acuosos para caminos, patios, taludes y correas mineras. Controlan el polvo en suspensión evitando riesgos de inhalación y deterioro de maquinaria.</div></div></div>
+    <div class="sol"><div class="sol-n">03</div><div><div class="sol-t">Contención de Taludes y Relaves</div><div class="sol-d">Control mediante humectación polimérica del material en pendiente para evitar desprendimientos. Aplicable en taludes naturales, relaves mineros y superficies con alta fragilidad.</div></div></div>
+    <div class="sol"><div class="sol-n">04</div><div><div class="sol-t">Soluciones para la Minería</div><div class="sol-d">Productos específicos para faenas mineras: control de polvo en correas de distribución (G500), contención de relaves (DirtFix 100) y perforación (BoreFix500). Aplicados exitosamente en Isla Riesco – Mina Invierno.</div></div></div>
+    <div class="sol"><div class="sol-n">05</div><div><div class="sol-t">Señalética y Señalización Vial</div><div class="sol-d">Diseño, fabricación, provisión e instalación de señalética vial, corporativa, industrial y educativa. Segregaciones de pista para obras y faenas eléctricas. Respuesta en emergencia en 4 horas (IV–VII región).</div></div></div>
+    <div class="sol"><div class="sol-n">06</div><div><div class="sol-t">Movimiento de Tierra y Construcción</div><div class="sol-d">Gestión y supervisión de obras civiles: topografía, loteos, construcción de canchas, drenes, alcantarillas, senderos peatonales, estacionamientos, caminos turísticos y edificaciones.</div></div></div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" class="reveal">
+  <div class="sec-ey">Cómo funcionan</div>
+  <h2 class="sec-h2">Protocolos de<br><em>Aplicación</em></h2>
+  <div class="ptabs">
+    <button class="ptab active" onclick="showP('p1',this)">DirtFix 5000</button>
+    <button class="ptab" onclick="showP('p2',this)">DirtFix 100</button>
+    <button class="ptab" onclick="showP('p3',this)">DustFix 300</button>
+    <button class="ptab" onclick="showP('p4',this)">Conveyor G500</button>
+    <button class="ptab" onclick="showP('p5',this)">PolyRoad</button>
+  </div>
+  <div class="ppanels">
+    <div class="pp active" id="p1">
+      <div class="pp-steps">
+        <div class="pst"><div class="pst-n">01</div><div><div class="pst-t">Escarificación</div><div class="pst-d">Remoción del terreno con motoniveladora o rastra de discos a profundidad no mayor a 10 cm.</div></div></div>
+        <div class="pst"><div class="pst-n">02</div><div><div class="pst-t">Humectación</div><div class="pst-d">Aplicación del producto disuelto con camión aljibe o barra rociadora al terreno removido.</div></div></div>
+        <div class="pst"><div class="pst-n">03</div><div><div class="pst-t">Revoltura</div><div class="pst-d">Mezcla homogénea del producto con el terreno hasta lograr humedad óptima.</div></div></div>
+        <div class="pst"><div class="pst-n">04</div><div><div class="pst-t">Extensión</div><div class="pst-d">Emparejamiento de la superficie según requerimientos topográficos del proyecto.</div></div></div>
+        <div class="pst"><div class="pst-n">05</div><div><div class="pst-t">Compactación</div><div class="pst-d">Compactación con rodillo autopropulsado 7.000–12.000 kg hasta densidad especificada.</div></div></div>
+        <div class="pst"><div class="pst-n">06</div><div><div class="pst-t">Riego Tópico</div><div class="pst-d">Sello final de intersticios para uniformidad y confinamiento de textura superficial.</div></div></div>
+      </div>
+      <div class="pp-info">
+        <div class="pp-pname">DirtFix<br>5000</div>
+        <div class="pp-ptype">Pavimentación Química</div>
+        <div class="pp-pdesc">Estabilizador para pavimentación de vías secundarias y terciarias no pavimentadas. Alternativa a carpetas de asfalto con IP óptimo hasta 8%. Ligante universal que genera cadenas elásticas impermeables.</div>
+        <div class="pp-specs">
+          <div class="spec-r"><span class="sk">% Sólidos</span><span class="sv">50 ± 1 (2hr / 120°C)</span></div>
+          <div class="spec-r"><span class="sk">Viscosidad Brookfield</span><span class="sv">4.000 – 6.000 cps</span></div>
+          <div class="spec-r"><span class="sk">Valor pH</span><span class="sv">7.0 – 8.5</span></div>
+          <div class="spec-r"><span class="sk">Tamaño de partícula</span><span class="sv">0.1 micrones</span></div>
+          <div class="spec-r"><span class="sk">Mejora CBR</span><span class="sv">Hasta +60%</span></div>
+          <div class="spec-r"><span class="sk">Certificación</span><span class="sv">CESMEC y SISA</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pp" id="p2">
+      <div class="pp-steps">
+        <div class="pst"><div class="pst-n">01</div><div><div class="pst-t">Ordenamiento</div><div class="pst-d">Homogenización de la superficie en pendiente y remoción de elementos voluminosos sueltos.</div></div></div>
+        <div class="pst"><div class="pst-n">02</div><div><div class="pst-t">Humectación I</div><div class="pst-d">Aplicación inicial del producto disuelto al terreno previamente ordenado.</div></div></div>
+        <div class="pst"><div class="pst-n">03</div><div><div class="pst-t">Humectación II</div><div class="pst-d">Aplicación final del producto para fijar y consolidar la capa sobre el talud.</div></div></div>
+      </div>
+      <div class="pp-info">
+        <div class="pp-pname">DirtFix<br>100</div>
+        <div class="pp-ptype">Contención de Taludes y Relaves</div>
+        <div class="pp-pdesc">Estabilizador especializado para contener material fino en taludes ante precipitaciones y controlar polvo. Aplicable como supresor de polvo en riego tópico para senderos. Certificado por CESMEC y SISA.</div>
+        <div class="pp-specs">
+          <div class="spec-r"><span class="sk">% Sólidos</span><span class="sv">50 ± 1 (2hr / 120°C)</span></div>
+          <div class="spec-r"><span class="sk">Viscosidad Brookfield</span><span class="sv">4.000 – 6.000 cps</span></div>
+          <div class="spec-r"><span class="sk">Valor pH</span><span class="sv">7.0 – 8.5</span></div>
+          <div class="spec-r"><span class="sk">Punto de Inflamación</span><span class="sv">No inflamable (> 100°C)</span></div>
+          <div class="spec-r"><span class="sk">Reactividad</span><span class="sv">No reactivo, no corrosivo</span></div>
+          <div class="spec-r"><span class="sk">Certificación</span><span class="sv">CESMEC y SISA</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pp" id="p3">
+      <div class="pp-steps">
+        <div class="pst"><div class="pst-n">01</div><div><div class="pst-t">Perfiladura</div><div class="pst-d">Emparejamiento de la superficie con motoniveladora hasta lograr uniformidad del sustrato.</div></div></div>
+        <div class="pst"><div class="pst-n">02</div><div><div class="pst-t">Compactación</div><div class="pst-d">Compactación de la superficie con rodillo autopropulsado para densidad óptima.</div></div></div>
+        <div class="pst"><div class="pst-n">03</div><div><div class="pst-t">Humectación</div><div class="pst-d">Aplicación final del producto disuelto al terreno compactado con barra rociadora.</div></div></div>
+      </div>
+      <div class="pp-info">
+        <div class="pp-pname">DustFix<br>300</div>
+        <div class="pp-ptype">Control de Polvo en Suspensión</div>
+        <div class="pp-pdesc">Mitigador de polvo para mantenciones de bajo costo y rapidez, sin impacto ambiental. Sugerido para caminos primarios, secundarios y terciarios, estacionamientos, taludes y correas.</div>
+        <div class="pp-specs">
+          <div class="spec-r"><span class="sk">% Sólidos</span><span class="sv">13 – 15% (2hr / 120°C)</span></div>
+          <div class="spec-r"><span class="sk">Viscosidad Copa Zahn</span><span class="sv">13" (Copa Nº 2)</span></div>
+          <div class="spec-r"><span class="sk">Valor pH</span><span class="sv">7.0 – 8.0</span></div>
+          <div class="spec-r"><span class="sk">Dosificación</span><span class="sv">1 kg + hasta 5 L agua</span></div>
+          <div class="spec-r"><span class="sk">Aplicación mínima</span><span class="sv">1 a 1.5 kg mezcla / m²</span></div>
+          <div class="spec-r"><span class="sk">Envases</span><span class="sv">Bidones 5 kg / Baldes 20 kg</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pp" id="p4">
+      <div class="pp-steps">
+        <div class="pst"><div class="pst-n">01</div><div><div class="pst-t">Instalación</div><div class="pst-d">Instalación de atomizador o aspersores en los puntos de generación de polvo de la correa.</div></div></div>
+        <div class="pst"><div class="pst-n">02</div><div><div class="pst-t">Atomización</div><div class="pst-d">Puesta en funcionamiento de los equipos y atomización continua del producto sobre la correa en operación.</div></div></div>
+      </div>
+      <div class="pp-info">
+        <div class="pp-pname">Conveyor<br>G500</div>
+        <div class="pp-ptype">Control Polvo en Correas Mineras</div>
+        <div class="pp-pdesc">Diseñado para control de polvo en correas de distribución mineras. Presenta óptima humectación de partículas en suspensión y no interfiere en procesos como la lixiviación. Aplicación por boquillas a alta presión.</div>
+        <div class="pp-specs">
+          <div class="spec-r"><span class="sk">Viscosidad a 25°C</span><span class="sv">500 – 1.000 cps (Brookfield)</span></div>
+          <div class="spec-r"><span class="sk">Valor pH</span><span class="sv">6.40 – 7.50</span></div>
+          <div class="spec-r"><span class="sk">% Sólidos</span><span class="sv">7.00 – 9.00%</span></div>
+          <div class="spec-r"><span class="sk">Densidad</span><span class="sv">0.96 – 1.12 g/ml</span></div>
+          <div class="spec-r"><span class="sk">Dilución</span><span class="sv">1:100 a 1:600 con agua</span></div>
+          <div class="spec-r"><span class="sk">Envase</span><span class="sv">IBC de 1.000 kg</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pp" id="p5">
+      <div class="pp-steps">
+        <div class="pst"><div class="pst-n">01</div><div><div class="pst-t">Escarificación</div><div class="pst-d">Remoción del terreno a profundidad determinada por técnico especializado.</div></div></div>
+        <div class="pst"><div class="pst-n">02</div><div><div class="pst-t">Humectación</div><div class="pst-d">Aplicación del producto disuelto con camión aljibe al terreno previamente removido.</div></div></div>
+        <div class="pst"><div class="pst-n">03</div><div><div class="pst-t">Revoltura con Caucho</div><div class="pst-d">Incorporación del producto y pellets de caucho (granulometría 1–4 mm) con el terreno.</div></div></div>
+        <div class="pst"><div class="pst-n">04</div><div><div class="pst-t">Extendido</div><div class="pst-d">Emparejamiento de la superficie según requerimientos topográficos del proyecto.</div></div></div>
+        <div class="pst"><div class="pst-n">05</div><div><div class="pst-t">Compactado</div><div class="pst-d">Compactación de la superficie para obtener densidad óptima de la carpeta.</div></div></div>
+        <div class="pst"><div class="pst-n">06</div><div><div class="pst-t">Riego Tópico</div><div class="pst-d">Sello final de intersticios para uniformidad y confinamiento de textura.</div></div></div>
+      </div>
+      <div class="pp-info">
+        <div class="pp-pname">Poly<br>Road</div>
+        <div class="pp-ptype">Pavimentación con Caucho Reciclado</div>
+        <div class="pp-pdesc">Encapsula pellet de caucho de neumáticos en desuso con cadenas elastoméricas. Proceso en frío — sin emisiones VOC. Cumple la normativa de revalorización de neumáticos (100% obligatorio en minería a 2026).</div>
+        <div class="pp-specs">
+          <div class="spec-r"><span class="sk">Composición</span><span class="sv">30% caucho + 70% terreno</span></div>
+          <div class="spec-r"><span class="sk">Granulometría caucho</span><span class="sv">1 – 4 mm</span></div>
+          <div class="spec-r"><span class="sk">Emisiones VOC</span><span class="sv">Cero (proceso en frío)</span></div>
+          <div class="spec-r"><span class="sk">Degradación caucho</span><span class="sv">Encapsulado — ciclo cortado</span></div>
+          <div class="spec-r"><span class="sk">Normativa minería</span><span class="sv">100% obligatorio a 2026</span></div>
+          <div class="spec-r"><span class="sk">Mejora tráfico</span><span class="sv">Mayor tracción y absorción</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENTAJAS -->
+<section id="ventajas" class="reveal">
+  <div class="sec-ey">Por qué elegirnos</div>
+  <h2 class="sec-h2">Ventajas<br><em>Comparativas</em></h2>
+  <div class="why-g">
+    <div class="wc"><div class="wc-ic">🌿</div><div class="wc-t">Cero VOC y APEOs</div><div class="wc-d">Formulaciones libres de solventes tóxicos e inflamables y radicales fenólicos. No contaminan napas subterráneas, vías fluviales ni alteran flora y fauna.</div></div>
+    <div class="wc"><div class="wc-ic">🏭</div><div class="wc-t">Producción Nacional</div><div class="wc-d">Fabricamos en Chile, eliminando retrasos por importación. Disponibilidad inmediata en los volúmenes requeridos con fabricación personalizada por proyecto.</div></div>
+    <div class="wc"><div class="wc-ic">🔬</div><div class="wc-t">Asistencia Técnica</div><div class="wc-d">Supervisión en terreno y laboratorio analítico. Compras sobre 10.000 litros incluyen supervisión técnica de la aplicación de forma gratuita.</div></div>
+    <div class="wc"><div class="wc-ic">❄️</div><div class="wc-t">Resistencia Climática</div><div class="wc-d">Aplicados exitosamente en condiciones extremas como Isla Riesco – Mina Invierno. CFX-8500 y RA-500 resisten hasta -17°C.</div></div>
+    <div class="wc"><div class="wc-ic">⚡</div><div class="wc-t">Respuesta Rápida</div><div class="wc-d">Respuesta ante emergencias en 4 horas (IV–VII región). Cobertura nacional previa planificación para obras de jornada continua.</div></div>
+    <div class="wc"><div class="wc-ic">💰</div><div class="wc-t">Menor Costo</div><div class="wc-d">Alternativa a asfaltos y hormigón a menor costo y en menos tiempo. PolyRoad además reduce los costos de eliminación de neumáticos en desuso.</div></div>
+    <div class="wc"><div class="wc-ic">🏆</div><div class="wc-t">Certificado</div><div class="wc-d">Productos certificados por CESMEC y SISA. Clasificados NCh382, NCh1411/4. No peligrosos según GHS 4ª edición y normativa chilena vigente.</div></div>
+    <div class="wc"><div class="wc-ic">♻️</div><div class="wc-t">Sustentabilidad</div><div class="wc-d">PolyRoad recicla neumáticos en desuso cumpliendo normativa minera 2026. Productos inofensivos para el ecosistema circundante.</div></div>
+    <div class="wc"><div class="wc-ic">🚧</div><div class="wc-t">Señalética Integral</div><div class="wc-d">Más de 30 años en señalización vial. Segregaciones de pista para faenas eléctricas y obras. Personal capacitado con protocolos de seguridad estrictos.</div></div>
+  </div>
+</section>
+
+<!-- COBERTURA -->
+<section id="cobertura" class="reveal">
+  <div class="sec-ey">Alcance geográfico</div>
+  <h2 class="sec-h2">Cobertura<br>Nacional</h2>
+  <p class="cov-s">Operamos con cobertura inmediata desde la IV a la VII región. Para zonas más alejadas planificamos en conjunto con el cliente para garantizar continuidad de obra y optimización de recursos.</p>
+  <div class="cov-cs">
+    <div class="cov-c"><div class="cov-n">IV–VII</div><div class="cov-l">Regiones con cobertura inmediata</div></div>
+    <div class="cov-c"><div class="cov-n">4h</div><div class="cov-l">Respuesta ante emergencias</div></div>
+    <div class="cov-c"><div class="cov-n">100%</div><div class="cov-l">Territorio nacional con planificación</div></div>
+    <div class="cov-c"><div class="cov-n">24/7</div><div class="cov-l">Obras de jornada continua</div></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="reveal">
+  <div>
+    <div class="sec-ey">Hablemos</div>
+    <h2 class="sec-h2">Solicita tu<br><em>Cotización</em></h2>
+    <p style="margin-top:1.2rem;font-size:.92rem;color:rgba(255,255,255,.52);line-height:1.72;max-width:420px;">Contáctanos para asesoría inicial. Evaluamos las condiciones del terreno y entregamos la solución más adecuada con ficha técnica y dosificación específica.</p>
+    <div style="margin-top:2.5rem">
+      <div class="cd"><div class="cd-ic">✉️</div><div><div class="cd-l">Email</div><div class="cd-v">casablanca20006@gmail.com</div></div></div>
+      <div class="cd"><div class="cd-ic">📞</div><div><div class="cd-l">Teléfono / WhatsApp</div><div class="cd-v">+56 9 8922 6315</div></div></div>
+      <div class="cd"><div class="cd-ic">🌐</div><div><div class="cd-l">Sitio Web</div><div class="cd-v">www.casablancaltda.cl</div></div></div>
+      <div class="cd"><div class="cd-ic">👤</div><div><div class="cd-l">Gerente Técnico</div><div class="cd-v">José Alfredo Madariaga Beroíza</div></div></div>
+    </div>
+  </div>
+  <div>
+    <form class="cf" onsubmit="handleF(event)">
+      <div class="cf-r">
+        <div class="cf-f"><label>Nombre</label><input type="text" placeholder="Nombre completo" required></div>
+        <div class="cf-f"><label>Empresa</label><input type="text" placeholder="Empresa u organización"></div>
+      </div>
+      <div class="cf-r">
+        <div class="cf-f"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
+        <div class="cf-f"><label>Teléfono</label><input type="tel" placeholder="+56 9 xxxx xxxx"></div>
+      </div>
+      <div class="cf-f">
+        <label>Producto de Interés</label>
+        <select>
+          <option value="">Selecciona un producto o servicio</option>
+          <option>DirtFix 5000 — Pavimentación Química</option>
+          <option>DirtFix 100 — Contención de Taludes</option>
+          <option>DustFix 300 — Supresor de Polvo</option>
+          <option>Conveyor G500 — Polvo en Correas Mineras</option>
+          <option>PolyRoad — Caucho Reciclado</option>
+          <option>CFX-8500 — Consolidador de Suelos</option>
+          <option>RA-500 — Rejuvenecedor de Asfalto</option>
+          <option>BoreFix500 — Perforación</option>
+          <option>Señalética y Señalización Vial</option>
+          <option>Movimiento de Tierra y Construcción</option>
+          <option>Asesoría General / Otro</option>
+        </select>
+      </div>
+      <div class="cf-f">
+        <label>Descripción del Proyecto</label>
+        <textarea placeholder="Tipo de terreno, superficie (m²), ubicación, condiciones climáticas y cualquier detalle relevante..."></textarea>
+      </div>
+      <button type="submit" class="cf-s">Enviar Consulta →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">CASA<span>BLANCA</span></div>
+  <ul class="f-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#soluciones">Soluciones</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="f-copy">© 2025 Constructora Casablanca Ltda. — Proyectos y Estabilización Química de Suelos</div>
+</footer>
+
+<script>
+  function showP(id, btn) {
+    document.querySelectorAll('.pp').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+  const revs = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(es => {
+    es.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i*55); obs.unobserve(e.target); } });
+  }, { threshold: 0.07 });
+  revs.forEach(el => obs.observe(el));
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.borderBottomColor = scrollY > 50 ? 'rgba(200,48,42,.3)' : 'rgba(255,255,255,0.08)';
+  });
+  function handleF(e) {
+    e.preventDefault();
+    const b = e.target.querySelector('.cf-s');
+    b.textContent = '✓ Consulta enviada';
+    b.style.background = '#2d7a3a';
+    setTimeout(() => { b.textContent = 'Enviar Consulta →'; b.style.background = ''; e.target.reset(); }, 3500);
+  }
+</script>
+
+</body>
+</html>
